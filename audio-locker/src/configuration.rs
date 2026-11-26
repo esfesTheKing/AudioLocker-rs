@@ -92,7 +92,7 @@ impl Configuration {
         Ok(config)
     }
 
-    pub fn get_file_path(&self) -> &Path {
+    pub fn file_path(&self) -> &Path {
         &self.config_path
     }
 

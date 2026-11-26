@@ -88,7 +88,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         },
         Config::default(),
     )?;
-    watcher.watch(configuration.get_file_path(), notify::RecursiveMode::NonRecursive)?;
+    watcher.watch(configuration.file_path(), notify::RecursiveMode::NonRecursive)?;
 
     let tray_menu = Menu::new();
 
@@ -162,7 +162,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 
                     *control_flow = ControlFlow::Exit;
                 } else if event.id == settings_i.id() {
-                    match open::that(configuration.get_file_path()) {
+                    match open::that(configuration.file_path()) {
                         Ok(()) => log::info!("Opened configuration file"),
                         Err(error) => {
                             MessageDialog::new()
