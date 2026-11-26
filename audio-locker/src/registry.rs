@@ -24,7 +24,7 @@ pub fn update_enabled_on_startup() -> Result<StartupStatus, Box<dyn Error>> {
         .transaction(&tx)
         .open(WINDOWS_REGISTRY_AUTO_RUN_PATH)?;
 
-    let startup_status = if key.get_string(APPLICATION_NAME).is_ok() {
+    let startup_status = if key.get_type(APPLICATION_NAME).is_ok() {
         key.remove_value(APPLICATION_NAME)?;
 
         StartupStatus::Disabled
