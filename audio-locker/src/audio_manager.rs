@@ -245,7 +245,7 @@ impl AudioManager {
     }
 
     pub fn initialize_devices(&self) -> windows_core::Result<()> {
-        for device in self.enumerator.devices()?.iter() {
+        for device in self.enumerator.devices()?.iter()? {
             // TODO
             let _ = self.sender.send(WindowsCoreAudioEvent::DeviceAdded {
                 device_id: device.id().to_string(),
