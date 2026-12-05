@@ -21,7 +21,10 @@ pub fn get_icon_for_theme(theme: Theme) -> &'static LocalKey<tray_icon::Icon> {
 }
 
 pub fn get_configuration_file_path() -> io::Result<PathBuf> {
-    let mut near_exe = PathBuf::from(".");
+    let mut near_exe = std::env::current_exe()?
+        .parent()
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("."));
     near_exe.push(CONFIGURATION_FILENAME);
 
     // Return config file near exe if exists
