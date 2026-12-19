@@ -10,7 +10,7 @@ named-lock = "0.4.1"
 notify = { version = "9.0.1", default-features = false }
 open = "5.3.5"
 parking_lot.workspace = true
-rfd = { version = "0.17.2", default-features = false }
+rfd = { version = "0.18.0", default-features = false }
 serde = { version = "1.0.228", features = ["derive", "rc"] }
 serde_json = "1.0.149"
 tao = "0.37.0"
