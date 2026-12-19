@@ -9,6 +9,6 @@ log.workspace = true
 parking_lot.workspace = true
 windows.workspace = true
 windows-core.workspace = true
-sysinfo = { version = "0.38.3", default-features = false, features = [
+sysinfo = { version = "0.40.5", default-features = false, features = [
     "system",
 ] }

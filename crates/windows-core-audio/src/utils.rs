@@ -29,12 +29,12 @@ impl Drop for RaiiPwstr {
     }
 }
 
-static SYSTEM: OnceLock<RwLock<System>> = OnceLock::new();
-fn get_system_information() -> &'static RwLock<System> {
+static SYSTEM: OnceLock<RwLock<Option<System>>> = OnceLock::new();
+fn get_system_information() -> &'static RwLock<Option<System>> {
     SYSTEM.get_or_init(|| {
         let system = System::new_with_specifics(RefreshKind::nothing().with_processes(ProcessRefreshKind::nothing()));
 
-        RwLock::new(system)
+        RwLock::new(system.ok())
     })
 }
 
@@ -51,6 +51,8 @@ pub fn get_process_name(process_id: u32) -> Option<String> {
     let pid = Pid::from_u32(process_id);
 
     let mut system_information = get_system_information().write();
+    let system_information = system_information.as_mut()?;
+
     system_information.refresh_processes_specifics(
         ProcessesToUpdate::Some(&[pid]),
         true,
