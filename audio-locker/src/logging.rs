@@ -1,4 +1,4 @@
-use std::error::Error;
+use std::{error::Error, path::PathBuf};
 
 use crate::constants::APPLICATION_NAME;
 use tracing_appender::{
@@ -8,10 +8,12 @@ use tracing_appender::{
 use tracing_log::LogTracer;
 use tracing_subscriber::{Registry, fmt, prelude::*};
 
-pub fn get_logging_directory() -> Result<String, Box<dyn Error>> {
-    let appdata = std::env::var("APPDATA")?;
+pub fn get_logging_directory() -> Result<PathBuf, Box<dyn Error>> {
+    let mut appdata = PathBuf::from(std::env::var("APPDATA")?);
+    appdata.push(APPLICATION_NAME);
+    appdata.push("logs");
 
-    Ok(format!("{}/{}/logs", appdata, APPLICATION_NAME))
+    Ok(appdata)
 }
 
 pub fn init_logging() -> Result<WorkerGuard, Box<dyn Error>> {
