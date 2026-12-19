@@ -77,9 +77,9 @@ fn main() -> Result<(), Box<dyn Error>> {
     let event_loop = EventLoopBuilder::<UserEvent>::with_user_event().build();
 
     let proxy = event_loop.create_proxy();
-    MenuEvent::set_event_handler(Some(move |event| {
+    MenuEvent::set_event_handler(Some(Arc::new(move |event| {
         let _ = proxy.send_event(UserEvent::MenuEvent(event));
-    }));
+    })));
 
     let proxy = event_loop.create_proxy();
     let mut watcher = RecommendedWatcher::new(
