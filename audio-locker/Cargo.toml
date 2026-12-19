@@ -7,7 +7,7 @@ edition = "2024"
 crossbeam-channel.workspace = true
 log.workspace = true
 named-lock = "0.4.1"
-notify = { version = "8.2.0", default-features = false }
+notify = { version = "9.0.1", default-features = false }
 open = "5.3.5"
 parking_lot.workspace = true
 rfd = { version = "0.17.2", default-features = false }
